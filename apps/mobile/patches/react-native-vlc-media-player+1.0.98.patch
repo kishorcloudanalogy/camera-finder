@@ -1,0 +1,13 @@
+diff --git a/node_modules/react-native-vlc-media-player/android/build.gradle b/node_modules/react-native-vlc-media-player/android/build.gradle
+index 0e5cc4f..fbc9260 100755
+--- a/node_modules/react-native-vlc-media-player/android/build.gradle
++++ b/node_modules/react-native-vlc-media-player/android/build.gradle
+@@ -16,7 +16,7 @@ android {
+     buildTypes {
+         release {
+             minifyEnabled false
+-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
++            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+         }
+     }
+ }

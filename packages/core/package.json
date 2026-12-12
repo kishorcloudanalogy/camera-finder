@@ -1,0 +1,11 @@
+{
+  "name": "@camera-finder/core",
+  "version": "1.0.0",
+  "description": "Platform independent camera discovery (ONVIF WS-Discovery, subnet scan), ONVIF client, RTSP client and RTSP->fMP4 pipeline",
+  "main": "src/index.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/unit.test.js test/integration.test.js"
+  }
+}

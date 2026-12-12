@@ -1,0 +1,7 @@
+{
+  "name": "com.camerafinder.app.service",
+  "version": "1.0.0",
+  "description": "Camera Finder network service (discovery, ONVIF, RTSP streaming)",
+  "main": "service.js",
+  "license": "MIT"
+}

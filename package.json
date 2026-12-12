@@ -1,0 +1,48 @@
+{
+  "name": "camera-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Connected camera finder (USB + IP/ONVIF/RTSP) for LG webOS, Samsung Tizen, Windows/macOS (Electron) and Android/iOS (React Native CLI)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm install && npm --prefix apps/electron install && npm --prefix apps/mobile install",
+    "simulator": "node tools/simulator/index.js",
+    "icons": "node tools/make-icons.js",
+    "build": "node scripts/build.js all",
+    "build:electron": "node scripts/build.js electron",
+    "build:webos": "node scripts/build.js webos",
+    "build:tizen": "node scripts/build.js tizen",
+    "start:desktop": "npm --prefix apps/electron start",
+    "start:android": "npm --prefix apps/mobile run android",
+    "start:ios": "npm --prefix apps/mobile run ios",
+    "preview:webos": "node tools/tv-harness/run.js webos --preview",
+    "preview:tizen": "node tools/tv-harness/run.js tizen --preview",
+    "test": "npm run test:core && npm run test:desktop && npm run test:webos && npm run test:tizen && npm run test:mobile",
+    "test:core": "node --test packages/core/test/unit.test.js packages/core/test/integration.test.js",
+    "test:desktop": "npm --prefix apps/electron test",
+    "test:webos": "node tools/tv-harness/run.js webos",
+    "test:tizen": "node tools/tv-harness/run.js tizen",
+    "test:mobile": "npm --prefix apps/mobile run verify",
+    "package:all": "npm run package:webos && npm run package:tizen && npm run package:desktop && npm run package:android",
+    "package:webos": "node scripts/package-webos.js",
+    "package:tizen": "node scripts/package-tizen.js",
+    "package:tizen:unsigned": "node scripts/package-tizen.js --unsigned",
+    "package:mac": "npm --prefix apps/electron run dist:mac",
+    "package:win": "npm --prefix apps/electron run dist:win",
+    "package:desktop": "npm --prefix apps/electron run dist:all",
+    "package:android": "node scripts/package-mobile.js apk",
+    "package:android:aab": "node scripts/package-mobile.js aab",
+    "package:ios": "node scripts/package-mobile.js ipa",
+    "install:webos": "node scripts/package-webos.js --install",
+    "install:tizen": "node scripts/package-tizen.js --install",
+    "install:android": "node scripts/package-mobile.js apk --install"
+  },
+  "devDependencies": {
+    "@webos-tools/cli": "^3.2.6",
+    "esbuild": "^0.28.2",
+    "ffmpeg-static": "^5.3.0"
+  }
+}

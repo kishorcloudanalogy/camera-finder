@@ -1,0 +1,19 @@
+{
+  "id": "com.camerafinder.app",
+  "version": "1.0.0",
+  "vendor": "Camera Finder",
+  "type": "web",
+  "main": "index.html",
+  "title": "Camera Finder",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#0d1117",
+  "iconColor": "#1f4fa0",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "handlesRelaunch": false,
+  "requiredMemory": 256,
+  "requiredACG": [
+    "activity.operation"
+  ]
+}

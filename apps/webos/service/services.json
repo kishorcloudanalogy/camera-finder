@@ -1,0 +1,10 @@
+{
+  "id": "com.camerafinder.app.service",
+  "description": "Camera Finder network service",
+  "services": [
+    {
+      "name": "com.camerafinder.app.service",
+      "description": "Discovers USB / IP cameras and streams RTSP as fragmented MP4"
+    }
+  ]
+}

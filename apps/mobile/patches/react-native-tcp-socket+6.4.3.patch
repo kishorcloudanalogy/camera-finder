@@ -1,0 +1,16 @@
+diff --git a/node_modules/react-native-tcp-socket/android/src/main/java/com/asterinet/react/tcpsocket/TcpSocketModule.java b/node_modules/react-native-tcp-socket/android/src/main/java/com/asterinet/react/tcpsocket/TcpSocketModule.java
+index 121edb4..506489e 100644
+--- a/node_modules/react-native-tcp-socket/android/src/main/java/com/asterinet/react/tcpsocket/TcpSocketModule.java
++++ b/node_modules/react-native-tcp-socket/android/src/main/java/com/asterinet/react/tcpsocket/TcpSocketModule.java
+@@ -49,7 +49,10 @@ public class TcpSocketModule extends ReactContextBaseJavaModule {
+     private final ConcurrentHashMap<Integer, ReadableMap> pendingTLS = new ConcurrentHashMap<>();
+     private final ConcurrentHashMap<String, Network> mNetworkMap = new ConcurrentHashMap<>();
+     private final CurrentNetwork currentNetwork = new CurrentNetwork();
+-    private final ExecutorService executorService = Executors.newFixedThreadPool(N_THREADS);
++    // Camera Finder patch: connect() blocks a thread until it succeeds or times out. With a fixed pool of
++    // 2 threads, scanning a subnet (hundreds of parallel connects) queues every attempt behind dead hosts.
++    // A cached pool runs connects concurrently; idle threads are reclaimed after 60 s.
++    private final ExecutorService executorService = Executors.newCachedThreadPool();
+     private TcpEventListener tcpEvtListener;
+ 
+     public TcpSocketModule(ReactApplicationContext reactContext) {
